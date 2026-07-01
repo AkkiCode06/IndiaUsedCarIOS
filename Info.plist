@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  Partial Info.plist. GENERATE_INFOPLIST_FILE stays YES, so Xcode merges the
+	  generated keys (bundle name, launch screen, orientations) on top of this.
+
+	  The ATS block is a dev-only exception so the app can reach the local FastAPI
+	  backend over plain HTTP. NSAllowsLocalNetworking covers loopback / link-local;
+	  the explicit localhost domain is belt-and-suspenders for the Simulator.
+	  Remove or tighten before shipping against an HTTPS backend.
+	-->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>localhost</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+			</dict>
+		</dict>
+	</dict>
+</dict>
+</plist>
